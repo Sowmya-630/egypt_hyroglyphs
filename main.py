@@ -39,7 +39,7 @@ async def analyzer_page():
 # ----------------------------
 # Groq client
 # ----------------------------
-client = Groq(api_key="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")  # Replace with your API key
+#client = Groq(api_key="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")  # Replace with your API key
 
 # ----------------------------
 # Helper functions

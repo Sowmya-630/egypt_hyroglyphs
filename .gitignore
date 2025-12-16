@@ -1,0 +1,12 @@
+# Environment variables
+.env
+
+# Firebase
+.firebase/
+
+# Node
+node_modules/
+
+# Build
+dist/
+build/
