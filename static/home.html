@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to the Egyptian Hieroglyph Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=Courgette&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body, html { height:100%; font-family:'Roboto',sans-serif; overflow:hidden; transition: opacity 1.2s ease; }
+
+  body {
+    background: url('https://images.unsplash.com/photo-1713116818886-f43d23f1ef73?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c3BoaW54fGVufDB8fDB8fHww') no-repeat center center fixed;
+    background-size: cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#f2d499;
+    text-shadow:2px 2px 6px rgba(0,0,0,0.6);
+    flex-direction: column;
+  }
+
+  h1 { font-family:'Courgette', cursive; font-size:4em; margin-bottom:40px; animation:fadeInDown 2s ease forwards; }
+
+  button {
+    font-size:1.5em;
+    padding:15px 40px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background: linear-gradient(135deg,#b57b2a,#d49b4b);
+    color:white;
+    font-weight:bold;
+    box-shadow:0 8px 20px rgba(0,0,0,0.5);
+    transition:0.4s;
+    animation:fadeInUp 2s ease forwards;
+    margin: 8px 0;
+  }
+  button:hover { transform: scale(1.1); box-shadow:0 12px 30px rgba(0,0,0,0.7); background: linear-gradient(135deg,#d49b4b,#b57b2a); }
+
+  @keyframes fadeInDown{ from{opacity:0; transform:translateY(-50px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes fadeInUp{ from{opacity:0; transform:translateY(50px);} to{opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+
+<h1>Egyptian Hieroglyph Analyzer </h1>
+<button onclick="enterSite()">Enter the Ancient World</button>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="/static/egypt-expedition-a-mysterious-artefact-119132.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+const music = document.getElementById('bgMusic');
+
+function enterSite(){
+  // Play music on first user interaction
+  music.play().catch(()=>console.log("Browser blocked autoplay, try interacting again."));
+  
+  // Fade out effect
+  document.body.style.opacity = 0;
+  setTimeout(()=>{ window.location.href = "/analyzer"; }, 1200);
+}
+</script>
+</body>
+</html>
