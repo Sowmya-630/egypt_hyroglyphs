@@ -4,6 +4,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from groq import Groq
 import base64
+import os
 
 app = FastAPI(title="Egyptian Hieroglyph Analyzer")
 
@@ -39,7 +40,7 @@ async def analyzer_page():
 # ----------------------------
 # Groq client
 # ----------------------------
-#client = Groq(api_key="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")  # Replace with your API key
+client = Groq(api_key=os.getenv("api_key")) # Replace with your API key
 
 # ----------------------------
 # Helper functions
